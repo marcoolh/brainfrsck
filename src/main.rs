@@ -10,10 +10,10 @@ Instructions
 .   output the byte of pointed value
 ,   input a byte into pointed
 */
-
+use std::io;
 
 fn main() {
-    let code = "
+    let sample = "
         >++++++++[<+++++++++>-]<.
         >++++[<+++++++>-]<+.
         +++++++..
@@ -27,7 +27,16 @@ fn main() {
         --------.
         >>>++++[<++++++++>-]<+.
     ";
-    let prgm = filter(code);
+    println!("Enter your code here, or just press [enter] to see an example:");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+    let mut code = input.trim().to_string();
+    if code == "" {
+        code = sample.to_string();
+    }
+    let prgm = filter(&code);
+    println!("Sample code:");
+    println!("{}", code);
     run(&prgm);
 }
 
