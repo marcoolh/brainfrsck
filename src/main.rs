@@ -9,9 +9,6 @@ Instructions
 >   data pointer right
 .   output the byte of pointed value
 ,   input a byte into pointed
-
-
-
 */
 
 
@@ -31,8 +28,7 @@ fn main() {
         >>>++++[<++++++++>-]<+.
     ";
     let prgm = filter(code);
-    println!("{}", prgm);
-    // run();
+    run(&prgm);
 }
 
 fn filter(code: &str) -> String {
@@ -48,9 +44,40 @@ fn filter(code: &str) -> String {
     return filtered;
 }
 
-// fn run(prgm: &str) {
-//     let length = prgm.len();
-//     let mut prgm_ptr = 0;
-//     let mut data = vec![0];
-//     let loop_stk = vec![];
-// }
+fn run(prgm: &str) {
+    let length = prgm.len();
+    let mut prgm_ptr = 0;
+    let mut data = vec![0];
+    let mut data_ptr = 0;
+    let mut loop_stk = vec![];
+    let mut curr_cmd;
+    while prgm_ptr < length {
+        curr_cmd = prgm.chars().nth(prgm_ptr).unwrap();
+        match curr_cmd {
+            '+' => data[data_ptr] += 1,
+            '-' => data[data_ptr] -= 1,
+            '<' => {    // infinite data array: there is no last value, left from [0] stays [0]
+                if data_ptr != 0 {
+                    data_ptr -= 1;
+                }
+            },
+            '>' => {   // infinite data array: right from the last adds a slot
+                data_ptr += 1;
+                if data.len() <= data_ptr {
+                    data.push(0);
+                }
+            },
+            '.' => print!("{}", data[data_ptr] as u8 as char),
+            '[' => loop_stk.push(prgm_ptr),
+            ']' => {
+                if data[data_ptr] != 0 {
+                    prgm_ptr = loop_stk[loop_stk.len() -1];
+                } else {
+                    loop_stk.pop();
+                }
+            },
+            _ => todo!() // input to be implemented, either pause at each input or read from a given input str
+        }
+        prgm_ptr += 1;
+    }
+}
