@@ -33,10 +33,10 @@ fn main() {
     let mut code = input.trim().to_string();
     if code == "" {
         code = sample.to_string();
+        println!("Sample code:");
+        println!("{}", code);
     }
     let prgm = filter(&code);
-    println!("Sample code:");
-    println!("{}", code);
     run(&prgm);
 }
 
