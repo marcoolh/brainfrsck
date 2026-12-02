@@ -110,18 +110,17 @@ fn run(prgm: &str, input_line: &str) {
                     data[data_ptr] -= 1;
                 }
             },
-            3 => {    // infinite data array: there is no last value, left from [0] stays [0]
-                if data_ptr != 0 {
-                    data_ptr -= 1;
-                }
-            },
             2 => {   // infinite data array: right from the last adds a slot
                 data_ptr += 1;
                 if data.len() <= data_ptr {
                     data.push(0);
                 }
             },
-            6 => print!("{}", data[data_ptr] as u8 as char),
+            3 => {    // infinite data array: there is no last value, left from [0] stays [0]
+                if data_ptr != 0 {
+                    data_ptr -= 1;
+                }
+            },
             4 => loop_stk.push(prgm_ptr),
             5 => {
                 if data[data_ptr] != 0 {
@@ -130,6 +129,7 @@ fn run(prgm: &str, input_line: &str) {
                     loop_stk.pop();
                 }
             },
+            6 => print!("{}", data[data_ptr] as u8 as char),
             7 => {
                 if input_ptr >= input_count {
                     data[data_ptr] = 0;
