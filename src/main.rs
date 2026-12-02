@@ -58,9 +58,33 @@ fn filter(code: &str) -> String {
     return filtered;
 }
 
+fn code2op(code: &str) -> Vec<i8> {
+  let code_plain = filter(&code);
+  let cmds: Vec<char> = code_plain.chars().collect();
+  let n = code_plain.len();
+  let mut opcodes: Vec<i8> = vec![];
+  let mut op;
+  for i in 0..n {
+    op = match cmds[i] {
+      '+' => 0,
+      '-' => 1,
+      '>' => 2,
+      '<' => 3,
+      '[' => 4,
+      ']' => 5,
+      '.' => 6,
+      ',' => 7,
+      _ => -1
+    };
+    opcodes.push(op);
+  }
+  return opcodes;
+}
+
 fn run(prgm: &str, input_line: &str) {
     let length = prgm.len();
     let mut prgm_ptr = 0;
+    let prgm_op = code2op(prgm);
     let mut data = vec![0];
     let mut data_ptr = 0;
     let mut loop_stk = vec![];
@@ -69,9 +93,9 @@ fn run(prgm: &str, input_line: &str) {
     let input_count = input_line.len();
     let mut input_ptr = 0;
     while prgm_ptr < length {
-        curr_cmd = prgm.chars().nth(prgm_ptr).unwrap();
+        curr_cmd = prgm_op[prgm_ptr];
         match curr_cmd {
-            '+' => {
+            0 => {
                 if data[data_ptr] >= 255 {
                     data[data_ptr] = 0;
                 } else {
@@ -79,34 +103,34 @@ fn run(prgm: &str, input_line: &str) {
                 }
                 
             },
-            '-' => {
+            1 => {
                 if data[data_ptr] == 0 {
                     data[data_ptr] = 255;
                 } else {
                     data[data_ptr] -= 1;
                 }
             },
-            '<' => {    // infinite data array: there is no last value, left from [0] stays [0]
+            3 => {    // infinite data array: there is no last value, left from [0] stays [0]
                 if data_ptr != 0 {
                     data_ptr -= 1;
                 }
             },
-            '>' => {   // infinite data array: right from the last adds a slot
+            2 => {   // infinite data array: right from the last adds a slot
                 data_ptr += 1;
                 if data.len() <= data_ptr {
                     data.push(0);
                 }
             },
-            '.' => print!("{}", data[data_ptr] as u8 as char),
-            '[' => loop_stk.push(prgm_ptr),
-            ']' => {
+            6 => print!("{}", data[data_ptr] as u8 as char),
+            4 => loop_stk.push(prgm_ptr),
+            5 => {
                 if data[data_ptr] != 0 {
                     prgm_ptr = loop_stk[loop_stk.len() -1];
                 } else {
                     loop_stk.pop();
                 }
             },
-            ',' => {
+            7 => {
                 if input_ptr >= input_count {
                     data[data_ptr] = 0;
                 } else {
@@ -115,7 +139,7 @@ fn run(prgm: &str, input_line: &str) {
                 }
 
             },
-            _ => println!("Unknown command: {}", curr_cmd);
+            _ => println!("Unknown command: {}", curr_cmd)
         }
         prgm_ptr += 1;
     }
