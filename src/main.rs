@@ -48,7 +48,7 @@ fn main() {
 fn filter(code: &str) -> String {
     let n = code.len();
     let mut filtered = String::from("");
-    let cmds = ['+', '-', '[', ']', '<', '>', '.', ','];
+    let cmds = ['+', '-', '>', '<', '[', ']', '.', ','];
     for i in 0..n {
         let curr_cmd = code.chars().nth(i).unwrap();
         if cmds.contains(&curr_cmd) {
@@ -59,9 +59,8 @@ fn filter(code: &str) -> String {
 }
 
 fn code2op(code: &str) -> Vec<i8> {
-  let code_plain = filter(&code);
-  let cmds: Vec<char> = code_plain.chars().collect();
-  let n = code_plain.len();
+  let cmds: Vec<char> = code.chars().collect();
+  let n = code.len();
   let mut opcodes: Vec<i8> = vec![];
   let mut op;
   for i in 0..n {
