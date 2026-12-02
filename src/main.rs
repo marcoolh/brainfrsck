@@ -115,7 +115,7 @@ fn run(prgm: &str, input_line: &str) {
                 }
 
             },
-            _ => todo!() // input to be implemented, either pause at each input or read from a given input str
+            _ => println!("Unknown command: {}", curr_cmd);
         }
         prgm_ptr += 1;
     }
